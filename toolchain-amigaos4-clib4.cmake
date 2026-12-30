@@ -61,3 +61,8 @@ list(APPEND CMAKE_INCLUDE_PATH
   "${CLIB4_SYSROOT}/clib4/include"
   "${CLIB4_SYSROOT}/local/clib4/include"
 )
+# Threads: with CMAKE_TRY_COMPILE_TARGET_TYPE STATIC_LIBRARY nothing is
+# linked in a check, so FindThreads takes the first library name it tries,
+# "pthreads". clib4's library is libpthread.a: answer the two checks here.
+set(CMAKE_HAVE_PTHREADS_CREATE 0 CACHE INTERNAL "no libpthreads on AmigaOS with clib4")
+set(CMAKE_HAVE_PTHREAD_CREATE 1 CACHE INTERNAL "clib4 has libpthread")
